@@ -1,0 +1,203 @@
+﻿<Window x:Class="VoiceInterviewTrainer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AI Voice Interview Trainer"
+        Height="720"
+        Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F172A">
+
+    <Grid Margin="20">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+
+        <Border Grid.Row="0"
+                Background="#1E293B"
+                CornerRadius="15"
+                Padding="20"
+                Margin="0 0 0 20">
+
+            <StackPanel>
+
+                <TextBlock Text="AI Voice Based .NET Interview Trainer"
+                           FontSize="34"
+                           FontWeight="Bold"
+                           Foreground="White"/>
+
+                <TextBlock Text=".NET Core | SQL Server | API | C# | Entity Framework | JavaScript"
+                           FontSize="16"
+                           Margin="0 10 0 0"
+                           Foreground="#CBD5E1"/>
+
+            </StackPanel>
+        </Border>
+
+        <!-- MAIN CONTENT -->
+
+        <Grid Grid.Row="1">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- LEFT PANEL -->
+
+            <StackPanel Grid.Column="0">
+
+                <!-- QUESTION -->
+
+                <Border Background="#1E293B"
+                        CornerRadius="15"
+                        Padding="20"
+                        Margin="0 0 0 20">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Interview Question"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="#38BDF8"
+                                   Margin="0 0 0 15"/>
+
+                        <TextBlock x:Name="QuestionText"
+                                   Text="Click Start Interview"
+                                   FontSize="28"
+                                   TextWrapping="Wrap"
+                                   Foreground="White"/>
+
+                    </StackPanel>
+
+                </Border>
+
+                <!-- ANSWER -->
+
+                <Border Background="#1E293B"
+                        CornerRadius="15"
+                        Padding="20">
+
+                    <StackPanel>
+
+                        <TextBlock Text="Your Spoken Answer"
+                                   FontSize="20"
+                                   FontWeight="Bold"
+                                   Foreground="#38BDF8"
+                                   Margin="0 0 0 15"/>
+
+                        <TextBox x:Name="AnswerBox"
+                                 Height="280"
+                                 FontSize="18"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 Background="#334155"
+                                 Foreground="White"
+                                 BorderThickness="0"
+                                 Padding="15"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+            <!-- RIGHT PANEL -->
+
+            <Border Grid.Column="1"
+                    Background="#1E293B"
+                    CornerRadius="15"
+                    Padding="20"
+                    Margin="20 0 0 0">
+
+                <StackPanel>
+
+                    <TextBlock Text="Interview Controls"
+                               FontSize="24"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               Margin="0 0 0 20"/>
+
+                    <Button x:Name="StartInterviewBtn"
+                            Content="Start Interview"
+                            Height="60"
+                            FontSize="18"
+                            Margin="0 0 0 15"
+                            Background="#2563EB"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Click="StartInterviewBtn_Click"/>
+
+                    <Button x:Name="StartListeningBtn"
+                            Content="Start Speaking"
+                            Height="60"
+                            FontSize="18"
+                            Margin="0 0 0 15"
+                            Background="#059669"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Click="StartListeningBtn_Click"/>
+
+                    <Button x:Name="EvaluateBtn"
+                            Content="Evaluate Answer"
+                            Height="60"
+                            FontSize="18"
+                            Margin="0 0 0 15"
+                            Background="#EA580C"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Click="EvaluateBtn_Click"/>
+
+                    <Button x:Name="NextQuestionBtn"
+                            Content="Next Question"
+                            Height="60"
+                            FontSize="18"
+                            Margin="0 0 0 15"
+                            Background="#7C3AED"
+                            Foreground="White"
+                            BorderThickness="0"
+                            Click="NextQuestionBtn_Click"/>
+
+                    <Border Background="#334155"
+                            CornerRadius="10"
+                            Padding="15"
+                            Margin="0 20 0 0">
+
+                        <StackPanel>
+
+                            <TextBlock Text="Current Score"
+                                       FontSize="18"
+                                       Foreground="#CBD5E1"/>
+
+                            <TextBlock x:Name="ScoreText"
+                                       Text="0 / 10"
+                                       FontSize="40"
+                                       FontWeight="Bold"
+                                       Foreground="#22C55E"/>
+
+                        </StackPanel>
+
+                    </Border>
+
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
+
+        <!-- FOOTER -->
+
+        <TextBlock Grid.Row="2"
+                   Text="AI Mock Interview System"
+                   HorizontalAlignment="Center"
+                   Margin="0 20 0 0"
+                   Foreground="#94A3B8"/>
+
+    </Grid>
+
+</Window>
